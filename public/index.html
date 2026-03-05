@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraud Sentinel</title>
+  <style>
+    :root {
+      --bg-1: #0b132b;
+      --bg-2: #1c2541;
+      --panel: #f8fbff;
+      --ink: #12263a;
+      --muted: #4b5d73;
+      --accent: #00a896;
+      --accent-2: #ff9f1c;
+      --danger: #d62839;
+      --ok: #1b9aaa;
+      --ring: rgba(0, 168, 150, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Trebuchet MS", "Century Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #2a9d8f33 0%, transparent 40%),
+        radial-gradient(circle at 90% 0%, #ff9f1c2e 0%, transparent 35%),
+        linear-gradient(130deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+      padding: 28px 14px 40px;
+    }
+
+    .shell {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      background: var(--panel);
+      border-radius: 22px;
+      box-shadow: 0 20px 45px rgba(5, 10, 20, 0.35);
+      overflow: hidden;
+      animation: fadeUp 480ms ease;
+    }
+
+    .hero {
+      padding: 24px 24px 16px;
+      background: linear-gradient(120deg, #edf6f9, #fefcf6);
+      border-bottom: 1px solid #e6edf4;
+    }
+
+    .kicker {
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(24px, 3.2vw, 36px);
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 72ch;
+    }
+
+    .content { padding: 18px 24px 24px; }
+
+    .note {
+      background: #fff6df;
+      border-left: 4px solid var(--accent-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 0 0 16px;
+      color: #6f5405;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      border: 1px solid #d9e4ee;
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      animation: fadeUp 360ms ease both;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #15334b;
+    }
+
+    .field small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 7px;
+      min-height: 30px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid #cddbe8;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s ease, filter .12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-main { background: var(--accent); color: #fff; }
+    .btn-alt { background: #edf4fb; color: #15415f; }
+
+    .result {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f4f8fd;
+      border: 1px solid #dbe7f2;
+      font-weight: 600;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ok { color: var(--ok); }
+    .ko { color: var(--danger); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="kicker"> Project Fraud Detection</p>
+      <h1>Fraud Detection</h1>
+      <p class="intro">
+        Version demo avec 6 variables metier pour obtenir une prediction.
+      </p>
+    </header>
+
+    <section class="content">
+      <p class="note">
+        Champs utilisateur: Temps, Montant, International, Distance domicile, Minutes depuis derniere transaction, Nombre de transactions 24h.
+      </p>
+
+      <div class="grid">
+        <article class="field">
+          <label for="time">Temps transaction (sec)</label>
+          <small>Secondes depuis la premiere transaction de reference.</small>
+          <input id="time" type="number" step="1" placeholder="12000">
+        </article>
+
+        <article class="field">
+          <label for="amount">Montant (USD)</label>
+          <small>Montant de la transaction.</small>
+          <input id="amount" type="number" step="0.01" placeholder="120.35">
+        </article>
+
+        <article class="field">
+          <label for="isInternational">Transaction internationale</label>
+          <small>0 = non, 1 = oui.</small>
+          <select id="isInternational">
+            <option value="0">Non (0)</option>
+            <option value="1">Oui (1)</option>
+          </select>
+        </article>
+
+        <article class="field">
+          <label for="distanceFromHome">Distance du domicile (km)</label>
+          <small>Distance entre la localisation transaction et domicile client.</small>
+          <input id="distanceFromHome" type="number" step="0.1" placeholder="4.5">
+        </article>
+
+        <article class="field">
+          <label for="minutesSinceLastTxn">Minutes depuis derniere transaction</label>
+          <small>Intervalle temporel depuis la transaction precedente.</small>
+          <input id="minutesSinceLastTxn" type="number" step="1" placeholder="30">
+        </article>
+
+        <article class="field">
+          <label for="txCount24h">Nb transactions 24h</label>
+          <small>Nombre de transactions effectuees sur les dernieres 24h.</small>
+          <input id="txCount24h" type="number" step="1" placeholder="5">
+        </article>
+      </div>
+
+      <div class="actions">
+        <button class="btn-main" onclick="predict()">Analyser la transaction</button>
+        <button class="btn-alt" onclick="fillDemo()">Remplir exemple</button>
+        <button class="btn-alt" onclick="clearForm()">Vider</button>
+      </div>
+
+      <div id="result" class="result">Pret pour l'analyse.</div>
+    </section>
+  </main>
+
+  <script>
+    function readNum(id) {
+      return Number(document.getElementById(id).value)
+    }
+
+    function setResult(message, ok) {
+      const panel = document.getElementById("result")
+      panel.textContent = message
+      panel.classList.remove("ok", "ko")
+      panel.classList.add(ok ? "ok" : "ko")
+    }
+
+    function collectPayload() {
+      const payload = {
+        time: readNum("time"),
+        amount: readNum("amount"),
+        isInternational: readNum("isInternational"),
+        distanceFromHome: readNum("distanceFromHome"),
+        minutesSinceLastTxn: readNum("minutesSinceLastTxn"),
+        txCount24h: readNum("txCount24h")
+      }
+
+      const bad = Object.values(payload).some((v) => Number.isNaN(v))
+      return bad ? null : payload
+    }
+
+    async function predict() {
+      const payload = collectPayload()
+      if (!payload) {
+        setResult("Erreur: complete les 6 champs avec des valeurs numeriques.", false)
+        return
+      }
+
+      const response = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+
+      const data = await response.json()
+      if (!response.ok) {
+        setResult("Erreur API: " + (data.error || "requete invalide"), false)
+        return
+      }
+
+      const fraud = Number(data.fraud) === 1
+      setResult(
+        fraud
+          ? "Transaction frauduleuse"
+          : "Transaction non frauduleuse",
+        true
+      )
+    }
+
+    function fillDemo() {
+      document.getElementById("time").value = 12000
+      document.getElementById("amount").value = 120.35
+      document.getElementById("isInternational").value = 0
+      document.getElementById("distanceFromHome").value = 4.5
+      document.getElementById("minutesSinceLastTxn").value = 30
+      document.getElementById("txCount24h").value = 5
+      setResult("Exemple charge. Tu peux lancer l'analyse.", true)
+    }
+
+    function clearForm() {
+      ["time", "amount", "isInternational", "distanceFromHome", "minutesSinceLastTxn", "txCount24h"].forEach((id) => {
+        const node = document.getElementById(id)
+        if (node) node.value = ""
+      })
+      document.getElementById("isInternational").value = 0
+      setResult("Formulaire vide.", true)
+    }
+  </script>
+</body>
+</html>
